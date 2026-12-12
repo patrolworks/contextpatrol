@@ -1,0 +1,16 @@
+{
+  "name": "@contextpatrol/mirror-git",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./blob": "./blob.ts",
+    "./git": "./git.ts",
+    "./history": "./history.ts",
+    "./snapshot": "./snapshot.ts"
+  },
+  "dependencies": {
+    "@contextpatrol/core": "workspace:*"
+  }
+}

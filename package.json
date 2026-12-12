@@ -1,0 +1,44 @@
+{
+  "name": "contextpatrol",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Deterministic, read-only code context analysis for software agents.",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patrolworks/contextpatrol.git"
+  },
+  "homepage": "https://github.com/patrolworks/contextpatrol#readme",
+  "bugs": {
+    "url": "https://github.com/patrolworks/contextpatrol/issues"
+  },
+  "packageManager": "bun@1.4.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "bun test --timeout 30000",
+    "build": "bun build packages/core/src/index.ts apps/mcp/main.ts apps/mcp/bin.ts --outdir dist --target bun --packages=external",
+    "check:secrets": "bun scripts/check-secrets.ts",
+    "check": "bun run typecheck && bun run lint && bun run test && bun run build && bun run check:secrets",
+    "smoke": "bun scripts/smoke.ts",
+    "serve": "bun apps/mcp/main.ts",
+    "stack": "bun deployment/stack.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/bun": "^1.3.0",
+    "typescript": "5.9.3"
+  },
+  "keywords": [
+    "agents",
+    "code-analysis",
+    "context-engineering",
+    "static-analysis"
+  ]
+}

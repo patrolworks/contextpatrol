@@ -1,0 +1,12 @@
+{
+  "name": "@contextpatrol/testing",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@contextpatrol/config": "workspace:*",
+    "@contextpatrol/core": "workspace:*",
+    "@contextpatrol/mcp": "workspace:*"
+  }
+}

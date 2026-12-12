@@ -1,0 +1,5 @@
+contextpatrol:
+  mirrors: /home/example/.patrol/mirrors
+  repositories:
+    - acme/api
+    - acme/web

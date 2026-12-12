@@ -1,0 +1,24 @@
+{
+  "name": "@contextpatrol/mcp",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "contextpatrol": "./bin.ts"
+  },
+  "exports": {
+    ".": "./main.ts",
+    "./cli": "./cli.ts",
+    "./http": "./http.ts"
+  },
+  "dependencies": {
+    "@contextpatrol/config": "workspace:*",
+    "@contextpatrol/core": "workspace:*",
+    "@contextpatrol/mirror-git": "workspace:*",
+    "@contextpatrol/store": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "repomix": "1.18.1",
+    "zod": "4.6.7"
+  }
+}

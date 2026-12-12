@@ -1,0 +1,48 @@
+{
+  "id": "contextpatrol",
+  "title": "ContextPatrol",
+  "version": "1.0.0",
+  "health": {
+    "live": "/health/live",
+    "ready": "/health"
+  },
+  "services": [
+    {
+      "name": "contextpatrol",
+      "command": "bun deployment/stack.ts run"
+    }
+  ],
+  "secrets": ["DATABASE_URL", "TOKEN"],
+  "config": "contextpatrol.yaml",
+  "database": "postgres",
+  "lifecycle": {
+    "configure": "bun deployment/configure.ts",
+    "install": "bun run stack install",
+    "upgrade": "bun run stack upgrade",
+    "rollback": "bun run stack rollback",
+    "verify": "bun run stack verify",
+    "purge": "bun run stack purge",
+    "doctor": "bun apps/mcp/doctor.ts"
+  },
+  "offers": [
+    {
+      "name": "context",
+      "grant": "static",
+      "credential": "TOKEN",
+      "urls": {
+        "mcp": {
+          "path": "/mcp"
+        }
+      }
+    }
+  ],
+  "listen": {
+    "port": 3212
+  },
+  "credentials": [
+    {
+      "secret": "TOKEN",
+      "role": "read"
+    }
+  ]
+}
